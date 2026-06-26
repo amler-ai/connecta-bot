@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Установка eSIM - Connecta</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 480px;
+      width: 100%;
+      background: #1a1a1a;
+      border-radius: 24px;
+      padding: 32px 24px;
+      border: 1px solid #333;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .logo h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00d4ff, #7b2ffc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo p {
+      color: #888;
+      font-size: 14px;
+      margin-top: 4px;
+      -webkit-text-fill-color: #888;
+    }
+    .card {
+      background: #222;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #333;
+    }
+    .card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #eee;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ios {
+      background: linear-gradient(135deg, #007aff, #0055cc);
+      color: white;
+    }
+    .btn-ios:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 122, 255, 0.3);
+    }
+    .btn-android {
+      background: linear-gradient(135deg, #34a853, #1a7a3a);
+      color: white;
+    }
+    .btn-android:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(52, 168, 83, 0.3);
+    }
+    .btn-secondary {
+      background: #333;
+      color: #eee;
+    }
+    .btn-secondary:hover {
+      background: #444;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #aaa;
+      border: 1px solid #444;
+    }
+    .btn-outline:hover {
+      border-color: #666;
+      color: #fff;
+    }
+    .code-block {
+      background: #111;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #00d4ff;
+      word-break: break-all;
+      margin: 10px 0;
+      border: 1px solid #333;
+    }
+    .copy-btn {
+      background: #333;
+      color: #eee;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover {
+      background: #444;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid #333;
+      margin: 16px 0;
+    }
+    .manual-section {
+      margin-top: 8px;
+    }
+    .manual-section summary {
+      color: #888;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 8px 0;
+    }
+    .manual-section summary:hover {
+      color: #aaa;
+    }
+    .warning {
+      background: rgba(255, 200, 0, 0.1);
+      border: 1px solid rgba(255, 200, 0, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #ffd700;
+    }
+    .warning a {
+      color: #ffd700;
+    }
+    .footer {
+      text-align: center;
+      color: #555;
+      font-size: 12px;
+      margin-top: 20px;
+    }
+    .qr-container {
+      text-align: center;
+      margin: 16px 0;
+    }
+    .qr-container img {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      max-width: 200px;
+    }
+    .hidden { display: none; }
+    .success-badge {
+      display: inline-block;
+      background: rgba(52, 168, 83, 0.2);
+      color: #34a853;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 8px 0;
+      font-size: 14px;
+      color: #ccc;
+    }
+    .step-number {
+      background: #333;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-text {
+      padding-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <div class="logo">
+      <h1>Connecta</h1>
+      <p>Установка eSIM</p>
+    </div>
+
+    <!-- Platform detection -->
+    <div id="platformInfo" class="warning" style="display:none;"></div>
+
+    <!-- Success badge -->
+    <div style="text-align:center;margin-bottom:16px;">
+      <span class="success-badge">✅ eSIM готова к установке</span>
+    </div>
+
+    <!-- Main buttons -->
+    <div class="card">
+      <h2>📲 Установить eSIM</h2>
+      <p style="color:#888;font-size:13px;margin-bottom:12px;">
+        Нажмите на кнопку для вашего устройства:
+      </p>
+      <div class="btn-group">
+        <a href="#" id="iosBtn" class="btn btn-ios">🍎 Установить на iPhone</a>
+        <a href="#" id="androidBtn" class="btn btn-android">🤖 Установить на Android</a>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="card">
+      <h2>📖 Инструкция</h2>
+      <div class="step">
+        <span class="step-number">1</span>
+        <span class="step-text">Нажмите кнопку для вашей ОС</span>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        <span class="step-text">Нажмите «Продолжить» и <strong>«Добавить сотовый план»</strong></span>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        <span class="step-text">Дождитесь активации (до 2 минут)</span>
+      </div>
+      <div class="step">
+        <span class="step-number">4</span>
+        <span class="step-text">Готово! 🎉 Интернет заработает автоматически</span>
+      </div>
+      <p style="color:#666;font-size:12px;margin-top:12px;">
+        ⚠️ Убедитесь, что устройство разблокировано и поддерживает eSIM
+      </p>
+    </div>
+
+    <!-- QR Code -->
+    <div class="card" id="qrContainer">
+      <h2>📷 QR-код</h2>
+      <p style="color:#888;font-size:13px;margin-bottom:8px;">
+        Отсканируйте камерой второго устройства
+      </p>
+      <div class="qr-container">
+        <img id="qrImage" src="" alt="QR-код eSIM">
+      </div>
+    </div>
+
+    <!-- Manual data -->
+    <div class="card">
+      <details class="manual-section">
+        <summary>📋 Ручной ввод (LPA-код)</summary>
+        <div style="margin-top:12px;">
+          <p style="color:#888;font-size:13px;margin-bottom:8px;">
+            Скопируйте код и вставьте его в настройках eSIM:
+          </p>
+          <div class="code-block" id="lpaDisplay">LPA:1$smdp.io$K2-2ZMLUG-XWRCXP</div>
+          <button class="copy-btn" onclick="copyLPA()">📋 Скопировать LPA-код</button>
+          <p style="color:#666;font-size:12px;margin-top:8px;">
+            SM-DP+: <span id="smdpDisplay">smdp.io</span><br>
+            Код активации: <span id="codeDisplay">K2-2ZMLUG-XWRCXP</span>
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <div class="footer">
+      <p>Connecta — eSIM для путешествий и работы</p>
+    </div>
+  </div>
+
+  <script>
+    // Parse LPA from URL parameter
+    function getLPA() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('c') || '';
+    }
+
+    function parseLPA(lpa) {
+      if (!lpa) return { smdp: '', code: '' };
+      // Handle LPA:1$smdp.io$CODE format
+      if (lpa.startsWith('LPA:')) {
+        const parts = lpa.split('$');
+        if (parts.length >= 3) {
+          return { smdp: parts[1], code: parts.slice(2).join('$') };
+        }
+        return { smdp: '', code: lpa };
+      }
+      return { smdp: '', code: lpa };
+    }
+
+    function detectPlatform() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/.test(ua);
+      const isAndroid = /Android/.test(ua);
+      const isTelegram = /Telegram/.test(ua);
+      const isWebview = /WebView|wv/i.test(ua);
+      
+      return { isIOS, isAndroid, isTelegram, isWebview };
+    }
+
+    function init() {
+      const lpa = getLPA();
+      const parsed = parseLPA(lpa);
+      const platform = detectPlatform();
+
+      // If no LPA in URL, use a default for demo
+      const displayLpa = lpa || 'LPA:1$smdp.io$K2-2ZMLUG-XWRCXP';
+      const displayParsed = parseLPA(displayLpa);
+
+      // Display LPA
+      document.getElementById('lpaDisplay').textContent = displayLpa;
+      document.getElementById('smdpDisplay').textContent = displayParsed.smdp || 'smdp.io';
+      document.getElementById('codeDisplay').textContent = displayParsed.code || 'K2-2ZMLUG-XWRCXP';
+
+      // Build universal links
+      const encodedLpa = encodeURIComponent(displayLpa);
+      const iosUrl = `https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=${encodedLpa}`;
+      const androidUrl = `https://esimsetup.android.com/esim_qrcode_provisioning?carddata=${encodedLpa}`;
+
+      document.getElementById('iosBtn').href = iosUrl;
+      document.getElementById('androidBtn').href = androidUrl;
+
+      // Show warning if inside Telegram webview
+      const infoEl = document.getElementById('platformInfo');
+      if (platform.isTelegram || platform.isWebview) {
+        infoEl.style.display = 'block';
+        if (platform.isIOS) {
+          infoEl.innerHTML = '⚠️ Вы открыли ссылку во встроенном браузере Telegram.<br>Нажмите <strong>«Открыть в Safari»</strong> в меню браузера, чтобы установить eSIM.';
+        } else if (platform.isAndroid) {
+          infoEl.innerHTML = '⚠️ Вы открыли ссылку во встроенном браузере Telegram.<br>Нажмите <strong>«Открыть в Chrome»</strong> в меню браузера, чтобы установить eSIM.';
+        } else {
+          infoEl.innerHTML = '⚠️ Откройте эту ссылку в системном браузере для установки eSIM.';
+        }
+      } else if (!platform.isIOS && !platform.isAndroid) {
+        infoEl.style.display = 'block';
+        infoEl.innerHTML = '💻 Установка eSIM доступна на iPhone (iOS 17.4+) и Android (11+).<br>Используйте QR-код или ручной ввод.';
+      }
+
+      // Generate QR code
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(displayLpa)}`;
+      document.getElementById('qrImage').src = qrUrl;
+      document.getElementById('qrImage').alt = 'QR-код для установки eSIM';
+    }
+
+    function copyLPA() {
+      const lpa = document.getElementById('lpaDisplay').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lpa).then(() => {
+          alert('✅ LPA-код скопирован!');
+        }).catch(() => {
+          fallbackCopy(lpa);
+        });
+      } else {
+        fallbackCopy(lpa);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        alert('✅ LPA-код скопирован!');
+      } catch (e) {
+        prompt('Скопируйте код вручную:', text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Run on load
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
